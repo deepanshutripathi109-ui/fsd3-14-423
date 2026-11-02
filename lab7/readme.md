@@ -43,3 +43,17 @@
 2. install tailwind by
 `npm install tailwindcss @tailwindcss/vite`
 3. open vite.config.js
+4. add` import tailwindcss from '@tailwindcss/vite'`
+5. 
+``` import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(),tailwindcss()],
+  
+})
+ ```
+
+7. open src/index.css and remove all contents , then add below line
+    `@import "tailwindcss";`
