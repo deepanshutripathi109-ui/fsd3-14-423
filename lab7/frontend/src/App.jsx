@@ -1,26 +1,22 @@
-import Book from "./components/Book";
-import Pen from "./components/Pen";
-import { books } from "./data/books";
-import { pens } from "./data/pens";
-import Fruit from "./components/Fruit";
-import Event from "./components/Event";
+//function must return single element 
+// <> </> : fragment is used to group multiple elements
+// compnent - any js function returns html directly
+// component can be called as html tag
+// the tag must closed
+// component first character must be capital
 
-const MyButton = () =>{
-  let count  = 1;
-  const handleSubmit = () =>{
-    console.log("button clicked: ",count);
-    count++;
-  }
-  return (
-    <button className="bg-black text-white text-xl rounded-md m-4 px-4 py-2" onClick={handleSubmit}>clicked {count} times</button>
-  )
-}
+//import { useState } from "react";
+//import MyButton from "./components/MyButton";
+import Product from "./components/products";
+import Products from "./components/products";
+//import StateTest from "./components/StateTest";
+
+//import BookList from "./components/BookList";
+//import SeriesList from "./components/SeriesList";
+
+
+
 export default function App() {
-  return (
-    <>
-      <MyButton/>
-      <handleSubmit/>
-      
-    </>
-  );
+  
+  return <Products/>
 }

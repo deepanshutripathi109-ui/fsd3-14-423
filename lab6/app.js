@@ -1,29 +1,34 @@
-import express from 'express'
+import express from "express";
+import { products } from "./data.js";
 
 const app = express();
 
 app.get("/", (req, res) => {
-    res.send("<h1> Hello Express");
+  res.send("<h1>Hello from Express </h1>");
 });
 
-app.get('/about',(req,res)=>{
-    res.send("We are FSD Developer")
-})
+app.get("/api/products", (req, res) => {
+  const { description, rating, ...rest } = products[0];
+  const filterProducts = products.map((product) => {
+    const { description, rating, ...rest } = product;
+    return rest;
+  });
 
-app.post('/login',(req,res)=>{
-    res.send({msg:'user login'})
-})
+  //   res.json(filterProducts);
+  res.json({ count: filterProducts.length, data: filterProducts });
+});
 
-app.put('/user/update/1',(req,res)=>{
-    res.send({msg:'user update'})
-})
+app.get("/api/products/:id", (req, res) => {
+  const { id } = req.params;
+  const product = products.find((item) => item.id === Number(id));
 
-app.delete('/users/1',(req,res)=>{
-    res.send({msg:'remove user 1'})
-})
+  if (!product) {
+    res.status(400).json({ msg: `product not found with id:${id}` });
+  } else {
+    res.status(200).json(product);
+  }
+});
 
-app.use((req,res)=>{
-    res.status(404).send("Not found")
-})
-
-app.listen(3333, ()=> console.log("Server is running at 3333"))
+app.listen(3333, () => {
+  console.log("Server is running at 3333");
+});
